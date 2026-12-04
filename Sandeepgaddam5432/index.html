@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="0; url=/projects/" />
+    <title>Moved to /projects/</title>
+    <style>
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: #1f1f1f;
+        color: #9d9d9d;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      a { color: #4daafc; }
+    </style>
+  </head>
+  <body>
+    <p>This project now lives at <a href="/projects/">/projects/</a></p>
+    <script>
+      (function () {
+        var target = "/projects/" + window.location.search + window.location.hash;
+        window.location.replace(target);
+      })();
+    </script>
+  </body>
+</html>

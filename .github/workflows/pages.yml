@@ -1,8 +1,9 @@
 name: Deploy user site
 
 on:
-  push:
-    branches: [main]
+  # Manual only: this workflow redeploys the VS Code web build at the domain ROOT (/),
+  # which would replace the Jekyll portfolio page currently served there.
+  # Trigger it manually only when you intentionally want the app at /.
   workflow_dispatch:
 
 permissions:
@@ -19,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        run: git clone --depth 1 https://github.com/Sandeepgaddam5432/Sandeepgaddam5432.git source
+        run: git clone --depth 1 https://github.com/Sandeepgaddam5432/projects.git source
 
       - uses: actions/setup-node@v4
         with:

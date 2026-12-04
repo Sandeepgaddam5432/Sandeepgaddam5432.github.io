@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page moved</title>
+    <style>
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: #1f1f1f;
+        color: #9d9d9d;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      a { color: #4daafc; }
+    </style>
+  </head>
+  <body>
+    <p>Page moved. <a href="/projects/">Go to /projects/</a></p>
+    <script>
+      // /Sandeepgaddam5432/<anything>  ->  /projects/<anything>
+      (function () {
+        var OLD = "/Sandeepgaddam5432";
+        var NEW = "/projects";
+        var path = window.location.pathname;
+        if (path === OLD || path.indexOf(OLD + "/") === 0) {
+          window.location.replace(
+            NEW +
+              path.slice(OLD.length) +
+              window.location.search +
+              window.location.hash
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>
